@@ -1,0 +1,80 @@
+1. What is node js
+2. Why node js
+3. Installation
+4 Nodemon installation & npm
+5 Modules file handling node js
+6 Path modules
+
+
+7 Building server
+8 Routing in node js
+9 Express js introduction & installation
+10 Express create server
+
+
+//Node js -it's server side environment - to enable javascript usable outside
+
+//Benefit
+: 1. Single language
+  2. Fast performance
+  3. Non Blocking - Async - Ek request complete hone ka wait nahi karta 
+  4. NPM  - Node Package Manage
+  5. Scalable
+  6. Community
+
+
+  Installation
+  1. Node js
+  2. Nodemon
+     npm i Nodemon
+  3. Package.json
+    - npm init
+    - npm init -y
+
+Modules:
+const sum = (a,b) => a + b;
+const div = (a,b) => a/b ;
+const sub = (a,b) => a-b;
+
+fs functions :
+ readfilesync
+ writefileSync
+ appendfileSync
+ renameFileSync
+ unlinkFileSync
+ readdirFileSync
+ rmdirfileSync
+
+ .................................................
+ HTTP Module 
+
+ HTTP - Hypertext transfer protocol.
+ Is responsible for communciation between client and server
+
+
+ req.url 
+ req.method
+ req.header
+
+ req.end
+ res.statuscode
+
+ 200 - ok
+ 404 - not found
+ 301 - redirect
+ 500 - server error
+ 501 - forbidden error
+
+ ................................................
+
+ Express js is framework of node js.
+
+//app.get('/user/:id',(req,res)=>{
+    const userid=req.params.id;
+    res.send(`User id ${userid}`);
+})
+
+to get user i.
+
+
+

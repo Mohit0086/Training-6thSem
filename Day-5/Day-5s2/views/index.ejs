@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Login Page</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+</head>
+<body>
+    <div class="container my-5">
+        <!-- Row 1: Image -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <img src="images/Startup-India-Scheme.jpg" alt="Startup India Scheme" class="img-fluid rounded">
+            </div>
+        </div>
+
+        <!-- Row 2: Two columns with startup content -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <h3>About Startup India</h3>
+                <p>Startup India is a flagship initiative of the Government of India, intended to build a strong ecosystem for nurturing innovation and startups in the country.</p>
+                <ul>
+                    <li>Tax exemptions for 3 years</li>
+                    <li>Easy compliance & fast-track patent examination</li>
+                    <li>Access to funding opportunities</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h3>Benefits</h3>
+                <p>The initiative aims to drive sustainable economic growth and generate large scale employment opportunities.</p>
+                <ul>
+                    <li>Simplified registration process</li>
+                    <li>IPR support & protection</li>
+                    <li>Networking opportunities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Row 3: Login Form -->
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h4 class="card-title text-center mb-4">Login</h4>
+                        
+                        <!-- Alert for success/error messages -->
+                        <div id="alertMessage" class="alert d-none" role="alert"></div>
+                        
+                        <form id="loginForm" action="/form-submit" method="POST">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="#" class="text-decoration-none">Forgot password?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!--container div ends-->
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Handle form submission with AJAX
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const alertDiv = document.getElementById('alertMessage');
+            
+            try {
+                const response = await fetch('/form-submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(formData)
+                });
+                
+                const data = await response.json();
+                
+                // Show success message
+                alertDiv.className = 'alert alert-success';
+                alertDiv.textContent = data.message;
+                alertDiv.classList.remove('d-none');
+                
+                // Reset form
+                this.reset();
+                
+                // Hide alert after 3 seconds
+                setTimeout(() => {
+                    alertDiv.classList.add('d-none');
+                }, 3000);
+                
+            } catch (error) {
+                // Show error message
+                alertDiv.className = 'alert alert-danger';
+                alertDiv.textContent = 'An error occurred. Please try again.';
+                alertDiv.classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

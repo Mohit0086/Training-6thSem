@@ -1,0 +1,97 @@
+//controllers-userControllers.js
+
+import { Contact } from "../model/Contact.js";
+//ApI - /api/contact/save
+export const save = async(req,res)=>{
+ const{name,email,mobile,bloodgroup} = req.body;
+    if(name=="" || email == ""|| mobile =="" ||bloodgroup==""){
+        return res.json({message:"All field required",status:false});
+    }
+    else{
+        let checkData = await Contact.findOne({email});
+        if(!checkData){
+            let contact = await Contact.create({
+                name,
+                email,
+                mobile,
+                bloodgroup,
+            });
+            res.json({
+                message:"Contact  save successfully"
+            });
+        }else{
+            res.json({message:"contact already exits , status:false"})
+        }
+        const contact = new Contact({name,email,mobile,bloodgroup});
+        await contact.save();
+        return res.json({message:"Contact saved successfully",status:true});
+    }
+};
+
+//api - /api/contact/getAllContact
+
+export const getContacts = async(req,res) =>{
+  let contacts = await Contact.find();
+  if(!contacts){
+    res.json({message:"Not Contact Available",status:false});
+  }else{
+    res.json({message:"All contact Fetch",contacts,status:true});
+  }
+};
+
+
+//model - contact.js
+
+import mongoose from "mongoose";
+
+const contactSchema = new mongoose.Schema({
+   name:{type:String, required:true},
+   email:{type:String, required:true},
+   mobile:{type:String,required:true},
+   bloodgroup:{type:String,required:true},
+   user:{type:mongoose.Schema.Types.ObjectId},
+   createdAt:{type:Date,default:Date.now()},
+}) ;
+
+export const Contact = mongoose.model('contact',contactSchema);
+
+
+//routes - contactRoutes
+
+import express from "express";
+import { getContacts, save } from "../controllers/contactController.js"; 
+
+const router = express.Router();
+
+router.post("/save", save);
+router.get("/getAllContacts",getContacts);
+
+export const contactRoutes = router; 
+
+
+//server - server.js
+
+
+import express from "express";
+import bodyParser from "body-parser";
+import mongoose from "mongoose";
+import { contactRoutes } from "./routes/contactRoutes.js";
+
+
+const app = express();
+app.use(bodyParser.json());
+mongoose.connect("mongodb+srv://mohitchoudhary62006_db_user:ajcNGZ-R%255VK8R%40@cluster0.07pesog.mongodb.net/?appName=Cluster0",
+    {dbName:"contactAPI"},
+).then(()=>{
+    console.log("Mongo is connected........");
+}).catch((err)=>{
+    console.log(err);
+});
+
+app.use('/api/contact',contactRoutes);
+
+const port = 3000;
+
+app.listen(port,()=>{
+    console.log(`server is running on port ${port}`);
+});

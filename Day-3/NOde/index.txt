@@ -1,0 +1,46 @@
+Class -1 
+HTML 
+  - Type of Tags 
+  - Basic Syntax 
+  - Basic Formatting Tags 
+  - Table 
+  - List 
+  - Anchor 
+  - Form 
+  - Audio/Video/Gmap 
+  - Marguee 
+  - Fonts 
+CSS 
+  - Types of CSS 
+  - Width & height 
+  - Margin & Padding 
+  - Border, Border Radius 
+  - Position 
+  - Float 
+  - Text/Font 
+  - Transition 
+  - Animation 
+Class -2 
+
+  - Output 
+  - DataType 
+  - Operator 
+  - Conditional Statemetns 
+  - Loops 
+  - Function 
+  - Array 
+  - Arrow Function 
+  - Map 
+  - Date 
+  - Object
+  - template 
+  - String
+Class -3 
+  - Introduction of Node js 
+  - Benefits - Non Blocking , Fast Respon, npm 
+  - Module 
+  - File Handing 
+  - Path 
+  - OS 
+  - Node Server 
+  - Express Server

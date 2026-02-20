@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tooltip & Popover Demo</title>
+    <link rel="stylesheet" type="text/css" href="bootstrap.css">
+    <style>
+        body { display: flex; gap: 2rem; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .btn { font-weight: 600; }
+    </style>
+</head>
+<body>
+    <button type="button" class="btn btn-light btn-lg" data-bs-toggle="popover" title="Popover Header" data-bs-content="Some content inside the popover">NM Modi</button>
+    <button type="button" class="btn btn-light btn-lg" data-bs-toggle="tooltip" title="Hooray!">Narendra Modi</button>
+    <script src="bootstrap.bundle.min.js"></script>
+    <script>
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        tooltipTriggerList.map(el => new bootstrap.Tooltip(el))
+        
+        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        popoverTriggerList.map(el => new bootstrap.Popover(el))
+    </script>
+</body>
+</html>

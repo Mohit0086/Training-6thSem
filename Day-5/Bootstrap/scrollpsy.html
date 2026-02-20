@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="bootstrap.css">
+    <style>
+        #section1{
+            height:100px;
+        }
+         #section2{
+            height:100px;
+        }
+         #section3{
+            height:100px;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="50">
+<!-- The navbar -->
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top">
+  <div class="container-fluid">
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="#section1">Section 1</a></li>
+      <li><a class="nav-link" href="#section2">Section 2</a></li>
+      <li><a class="nav-link" href="#section3">Section 3</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container" style="margin-top: 60px;">
+    <div id="section1" class="bg-info p-5">
+      <h1>Section 1</h1>
+    </div>
+    <div id="section2" class="bg-danger p-5">
+      <h1>Section 2</h1>
+    </div>
+    <div id="section3" class="bg-primary p-5">
+      <h1>Section 3</h1>
+    </div>
+</div>
+
+<script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>

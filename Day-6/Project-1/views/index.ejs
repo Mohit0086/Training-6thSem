@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Login Page</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto mt-5 text-center shadow p-5 bg-primary rounded">
+                <h2 class="text-white mb-4">URL Shortner</h2>
+               <form action="/short" method="post">
+                <div class="form-group mb-3">
+                    <input type="text" name="longURL" class="form-control" >
+                </div>
+                <div class="form-group">
+                    <input type="submit" class="btn btn-success" value="Submit">
+                </div>
+               <div class="form-group mt-2">
+    <% if(shortURL) { %>
+        <label class="text-white">Short URL: <a href="<%= shortURL %>" target="_blank" class="text-warning"><%= shortURL %></a></label>
+    <% } else { %>
+        <p class="text-white">no url found</p>
+    <% } %>
+</div>
+               </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+ 
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+<style>
+    body{
+        background: url('./images/2.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        min-height: 100vh;
+    }
+    #form{
+        background-color: rgba(255,255,255,0.6);
+        border: 5px solid green;
+        padding: 40px;
+        margin-top: 40px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto mt-5 shadow p-5" id="form">
+                <% if(message) { %>
+                    <p class="text-primary">Registration successful</p>
+                 <% } %>
+                <form action="/register" method="post" enctype="multipart/form-data">
+                    <div class="form-group mb-3">
+                        <label >Name</label>
+                        <input type="text" name="name" class="form-control">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Mobile No</label>
+                        <input type="text" name="mobile" class="form-control">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="">Email id</label>
+                        <input type="Email" name ="email" class="form-control">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="">Password</label>
+                        <input type="Password" name="password" class="form-control">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>Profile Photo</label>
+                        <input type="file" name ="profile" class="form-control">
+                    </div>
+                    <div class="form-group">
+                    <input type="submit" value="SignUp Now" class="btn btn-primary">
+                    </div>
+                </form>
+                <a href="/">If already registered</a>
+            </div>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+</body>
+</html>

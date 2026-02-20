@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Ticket Booking</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h3 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        select.form-control {
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .train-icon {
+            text-align: center;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+          <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="form-container">
+                    <div class="train-icon">🚂</div>
+                    <h3>Railway Ticket Booking</h3>
+                    <form id="myform" action="/form-submit" method="post">
+                        <div class="form-group">
+                            <label>Passenger Name</label>
+                            <input type="text" name="sname" class="form-control" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>From</label>
+                            <select name="senroll" class="form-control">
+                                <option value="">Select Departure City</option>
+                                <option value="delhi">🏛️ Delhi</option>
+                                <option value="mumbai">🌊 Mumbai</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <select name="semail" class="form-control">
+                                <option value="">Select Destination City</option>
+                                <option value="indore">🏙️ Indore</option>
+                                <option value="bhopal">🌳 Bhopal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Journey Date</label>
+                            <input type="date" name="smobileno" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Coach Type</label>
+                            <select name="coachtype" class="form-control">
+                                <option value="">Select Coach Type</option>
+                                <option value="sleeper">💺 Sleeper Class</option>
+                                <option value="ac3">❄️ 3-Tier AC</option>
+                                <option value="ac2">❄️ 2-Tier AC</option>
+                                <option value="ac1">✨ 1st AC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Book Ticket" class="form-control btn btn-primary">
+                        </div>
+                    </form>
+                </div>
+            </div>
+          </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+    <script>
+$("#myform").validate({
+  rules: {
+    sname: {
+      required: true
+    },
+    senroll:{
+        required:true
+    },
+    semail:{
+        required:true
+    },
+    smobileno:{
+        required:true
+    },
+    coachtype:{
+        required:true
+    }
+  }
+});
+</script>
+</body>
+</html>

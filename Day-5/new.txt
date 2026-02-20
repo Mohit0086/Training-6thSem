@@ -1,0 +1,20 @@
+margin & padding 
+m 
+mt 
+mb - margin bottom 
+ms - margin left
+me
+
+padding
+p 
+pt
+pb
+ps
+pe
+.........................................
+image , table or list 
+
+........................................................
+slider 
+movbar 
+tooltip, propovve
